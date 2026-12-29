@@ -25,13 +25,6 @@ char *homfly_str(char *argv)
   //free((char *)*knot);
   //free((char *)*plan);
   //p_kill(answer);
-  /* If you want to be thorough, free the polynomials defined in c_init */
-
-  //free (llplus.term);
-  //free (lplusm.term);
-  //free (lminusm.term);
-  //free (llminus.term);
-  //free (mll.term);
 
   return out;
 }
