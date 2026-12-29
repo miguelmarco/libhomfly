@@ -27,7 +27,7 @@ extern ub4        total_weaves_handled;             /* how much work has been do
 ------------------------------------------------------------------------------
 */
 
-void   c_init(void);                        /* Initialize global polynomials */
+void   c_init(void);                        /* Reset the weave counter */
 
 /* c_handle: Merge the tag of a new weave with the list of all new weaves */
 void   c_handle(word *list, struct weave *thisweave, struct weave *newweaves);

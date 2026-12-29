@@ -15,29 +15,24 @@ Public Domain
 #include "model.h"
 #include "control.h"
 
+/* Keep these fixed terms in static storage even if the collector
+   does not scan shared libraries. */
+static Term llplus_terms[] = {{-1, 0, 2}};
+static Term lplusm_terms[] = {{-1, 1, 1}};
+static Term lminusm_terms[] = {{-1, 1, -1}};
+static Term llminus_terms[] = {{-1, 0, -2}};
+static Term mll_terms[] = {{-1, -1, -1}, {-1, -1, 1}};
+
 Instruct   plan;
-Poly   llplus;
-Poly   lplusm;
-Poly   lminusm;
-Poly   llminus;
-Poly   mll;
+Poly   llplus = {llplus_terms, 1};
+Poly   lplusm = {lplusm_terms, 1};
+Poly   lminusm = {lminusm_terms, 1};
+Poly   llminus = {llminus_terms, 1};
+Poly   mll = {mll_terms, 2};
 ub4    total_weaves_handled;
 
-/* these variables are global, and may be because nobody ever changes them */
 void c_init()
 {
-  Poly          blank[1];
-
-  p_init(blank);
-  p_term((-1), 0, 2, blank, &llplus);
-  p_term((-1), 1, 1, blank, &lplusm);
-  p_term((-1), 1, (-1), blank, &lminusm);
-  p_term((-1), 0, (-2), blank, &llminus);
-  p_init(&mll);
-  p_term((-1), (-1), 1, &mll, blank);
-  p_kill(&mll);
-  p_term((-1), (-1), (-1), blank, &mll);
-  p_kill(blank);
   total_weaves_handled = 0;
 }
 
